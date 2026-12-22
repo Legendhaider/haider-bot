@@ -21,7 +21,7 @@ TOKEN = "9193565428:AAEVCA8V0OtMM_PNWw-2oJCv0Q-jWIauRAI"
 GEMINI_KEY = "AQ.Ab8RN6Ls-tfQwUG_IBsz2DYs0O4UnWdzt-f3rBJnFesvJm-2mg"
 
 genai.configure(api_key=GEMINI_KEY)
-model = genai.GenerativeModel("gemini-1.5-flash")
+model = genai.GenerativeModel("gemini-2.0-flash")
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     intro = (
