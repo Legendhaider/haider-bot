@@ -13,6 +13,7 @@ def run_server():
     HTTPServer(("0.0.0.0", port), Handler).serve_forever()
 
 threading.Thread(target=run_server, daemon=True).start()
+
 import google.generativeai as genai
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
@@ -43,7 +44,8 @@ async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE):
     try:
         response = model.generate_content(update.message.text)
         await update.message.reply_text(response.text)
-    except:
+    except Exception as e:
+        print(f"GEMINI ERROR: {e}")
         await update.message.reply_text("Bhai thora wait karo, AI busy hai, dobara bhejo.")
 
 def main():
