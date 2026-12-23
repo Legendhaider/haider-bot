@@ -20,13 +20,23 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     keyboard = [[InlineKeyboardButton("📢 Join WhatsApp Channel", url="https://whatsapp.com/channel/0029VbENb1xBfxoCM9TLdr0o")],[InlineKeyboardButton("💬 Chat with Owner Legend Haider", url="https://wa.me/923305209086")]]
     await update.message.reply_text(intro, reply_markup=InlineKeyboardMarkup(keyboard), parse_mode="Markdown")
 
+import os
+GROQ_KEY = os.environ.get("GROQ_KEY")
+
 async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE):
     try:
         user_text = update.message.text
-        prompt = f"Tum Legend Haider ka bot ho. Roman Urdu me jawab do, short aur funny jawab do. User ka dost Moon hai, Moon user ka bhai hai, Moon haider ke jan ka tota ha, dono ek dusre ke sath bohot ache lagte hain. User ne kaha: {user_text}"
-        url = f"https://text.pollinations.ai/{prompt}"
-        r = requests.get(url, timeout=30)
-        await update.message.reply_text(r.text)
+        headers = {"Authorization": f"Bearer {GROQ_KEY}", "Content-Type": "application/json"}
+        data = {
+            "model": "llama-3.3-70b-versatile",
+            "messages": [
+                {"role": "system", "content": "Tum Legend Haider ka smart AI bot ho. Roman Urdu me jawab do. User ka dost Moon hai, wo user ka bhai jaisa hai. Hamesha sahi, samajhdar aur funny jawab do."},
+                {"role": "user", "content": user_text}
+            ]
+        }
+        r = requests.post("https://api.groq.com/openai/v1/chat/completions", headers=headers, json=data, timeout=30)
+        reply = r.json()["choices"][0]["message"]["content"]
+        await update.message.reply_text(reply)
     except Exception as e:
         print(f"AI ERROR: {e}")
         await update.message.reply_text("Bhai thora wait karo, dobara bhejo.")
