@@ -14,15 +14,14 @@ def run_server():
 
 threading.Thread(target=run_server, daemon=True).start()
 
-import google.generativeai as genai
+from google import genai
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 
-TOKEN = "9193565428:AAGfWdSM68nr1m6R-Juzkzt5uGWggZ990f0"
+TOKEN = "9193565428:AAEVCA8V0OtMM_PNWw-2oJCv0Q-jWIauRAI"
 GEMINI_KEY = "AQ.Ab8RN6Ls-tfQwUG_IBsz2DYs0O4UnWdzt-f3rBJnFesvJm-2mg"
 
-genai.configure(api_key=GEMINI_KEY)
-model = genai.GenerativeModel("gemini-2.0-flash")
+client = genai.Client(api_key=GEMINI_KEY)
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     intro = (
@@ -31,18 +30,19 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "I Am Editor And Modder.\n\n"
         "Join My Channel For Pro DPz And Pro Version Of All Apps 👇"
     )
-
     keyboard = [
         [InlineKeyboardButton("📢 Join WhatsApp Channel", url="https://whatsapp.com/channel/0029VbENb1xBfxoCM9TLdr0o")],
         [InlineKeyboardButton("💬 Chat with Owner Legend Haider", url="https://wa.me/923305209086")],
     ]
     reply_markup = InlineKeyboardMarkup(keyboard)
-
     await update.message.reply_text(intro, reply_markup=reply_markup, parse_mode="Markdown")
 
 async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE):
     try:
-        response = model.generate_content(update.message.text)
+        response = client.models.generate_content(
+            model="gemini-2.0-flash",
+            contents=update.message.text
+        )
         await update.message.reply_text(response.text)
     except Exception as e:
         print(f"GEMINI ERROR: {e}")
