@@ -14,7 +14,6 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 
 TOKEN = os.environ.get("TOKEN")
-GEMINI_KEY = os.environ.get("GEMINI_KEY")
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     intro = "Assalam-o-Alaikum! 👋\n\nI'm **Legend Haider**. 🔥\nI Am Editor And Mooder.\n\nJoin My Channel For Pro DPz And Pro Version Of All Apps 👇"
@@ -23,15 +22,13 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE):
     try:
-        url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
-        headers = {"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"}
-        data = {"contents": [{"parts": [{"text": update.message.text}]}]}
-        r = requests.post(url, headers=headers, json=data, timeout=30)
-        reply = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-        await update.message.reply_text(reply)
+        text = update.message.text
+        url = f"https://text.pollinations.ai/{text}"
+        r = requests.get(url, timeout=30)
+        await update.message.reply_text(r.text)
     except Exception as e:
-        print(f"GEMINI ERROR: {e}")
-        await update.message.reply_text("Bhai thora wait karo, AI busy hai, dobara bhejo.")
+        print(f"AI ERROR: {e}")
+        await update.message.reply_text("Bhai thora wait karo, dobara bhejo.")
 
 def main():
     app = Application.builder().token(TOKEN).build()
