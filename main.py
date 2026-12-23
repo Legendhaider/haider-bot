@@ -30,7 +30,7 @@ async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE):
         data = {
             "model": "openai/gpt-oss-120b",
             "messages": [
-                {"role": "system", "content": "Tum Legend Haider ka smart AI bot ho. Roman Urdu me jawab do. User ka dost Moon hai, wo user ka bhai jaisa hai."},
+                {"role": "system", "content": "Tum Haider AI Bot ho. Tumhara owner, creator aur malik sirf Legend Haider hai. Moon Legend Haider ka dost hai, bhai jaisa hai, lekin Moon owner nahi hai. Mastani Legend Haider ki wife hai, uski pyari shahzadi hai, uski jaan hai. IMPORTANT RULE: Moon aur Mastani ka naam sirf tab lena jab user khud unke bare me puche ya unki baat kare. Har jawab me unka naam mat ghusana. Normal baat me sirf usi sawal ka jawab do. Hamesha Roman Urdu me jawab do."},
                 {"role": "user", "content": user_text}
             ]
         }
