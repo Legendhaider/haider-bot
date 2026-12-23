@@ -19,7 +19,7 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 
 TOKEN = "9193565428:AAGfWdSM68nr1m6R-Juzkzt5uGWggZ990f0"
-GEMINI_KEY = "AQ.Ab8RN6Ls-tfQwUG_IBsz2DYs0O4UnWdzt-f3rBJnFesvJm-2mg"
+GEMINI_KEY = "AQ.Ab8RN6I9E8IMO1XMo23-uPBIJr-Vv9Ii_WbY7YO2PVs8XAkADQ"
 
 client = genai.Client(api_key=GEMINI_KEY)
 
@@ -27,7 +27,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     intro = (
         "Assalam-o-Alaikum! 👋\n\n"
         "I'm **Legend Haider**. 🔥\n"
-        "I Am Editor And Modder.\n\n"
+        "I Am Editor And Mooder.\n\n"
         "Join My Channel For Pro DPz And Pro Version Of All Apps 👇"
     )
     keyboard = [
