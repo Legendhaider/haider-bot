@@ -22,8 +22,9 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE):
     try:
-        text = update.message.text
-        url = f"https://text.pollinations.ai/{text}"
+        user_text = update.message.text
+        prompt = f"Tum Legend Haider ka bot ho. Roman Urdu me jawab do, short aur funny jawab do. User ka dost Moon hai, Moon user ka bhai hai, Moon haider ke jan ka tota ha, dono ek dusre ke sath bohot ache lagte hain. User ne kaha: {user_text}"
+        url = f"https://text.pollinations.ai/{prompt}"
         r = requests.get(url, timeout=30)
         await update.message.reply_text(r.text)
     except Exception as e:
