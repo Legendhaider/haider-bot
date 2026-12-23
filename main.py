@@ -13,8 +13,8 @@ threading.Thread(target=run_server, daemon=True).start()
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 
-TOKEN = os.environ.get("9193565428:AAGfWdSM68nr1m6R-Juzkzt5uGWggZ990f0")
-GEMINI_KEY = os.environ.get("AQ.Ab8RN6I9E8IMO1XMo23-uPBIJr-Vv9Ii_WbY7YO2PVs8XAkADQ")
+TOKEN = os.environ.get("TOKEN")
+GEMINI_KEY = os.environ.get("GEMINI_KEY")
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     intro = "Assalam-o-Alaikum! 👋\n\nI'm **Legend Haider**. 🔥\nI Am Editor And Mooder.\n\nJoin My Channel For Pro DPz And Pro Version Of All Apps 👇"
