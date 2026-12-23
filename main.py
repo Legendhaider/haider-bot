@@ -18,7 +18,7 @@ from google import genai
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 
-TOKEN = "9193565428:AAEVCA8V0OtMM_PNWw-2oJCv0Q-jWIauRAI"
+TOKEN = "9193565428:AAGfWdSM68nr1m6R-Juzkzt5uGWggZ990f0"
 GEMINI_KEY = "AQ.Ab8RN6Ls-tfQwUG_IBsz2DYs0O4UnWdzt-f3rBJnFesvJm-2mg"
 
 client = genai.Client(api_key=GEMINI_KEY)
