@@ -28,13 +28,14 @@ async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE):
         user_text = update.message.text
         headers = {"Authorization": f"Bearer {GROQ_KEY}", "Content-Type": "application/json"}
         data = {
-            "model": "llama-3.3-70b-versatile",
+            "model": "openai/gpt-oss-120b",
             "messages": [
-                {"role": "system", "content": "Tum Legend Haider ka smart AI bot ho. Roman Urdu me jawab do. User ka dost Moon hai, wo user ka bhai jaisa hai. Hamesha sahi, samajhdar aur funny jawab do."},
+                {"role": "system", "content": "Tum Legend Haider ka smart AI bot ho. Roman Urdu me jawab do. User ka dost Moon hai, wo user ka bhai jaisa hai."},
                 {"role": "user", "content": user_text}
             ]
         }
         r = requests.post("https://api.groq.com/openai/v1/chat/completions", headers=headers, json=data, timeout=30)
+        print("GROQ REPLY:", r.text[:500])
         reply = r.json()["choices"][0]["message"]["content"]
         await update.message.reply_text(reply)
     except Exception as e:
